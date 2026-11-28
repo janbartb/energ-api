@@ -2,7 +2,8 @@
 const express = require('express');
 const app = express();
 const path = require('path');
-const seizoenRouter = require('./routes/seizoenRouter')();
+const seizoenRouter = require('./routers/seizoenRouter')();
+const voorschotRouter = require('./routers/voorschotRouter')();
 let errorHelpers = require('./helpers/errorHelpers');
 let cors = require('cors');
 
@@ -23,11 +24,13 @@ app.use(express.static('./energie'));
 
 app.set('view engine', 'pug');
 
-// Configure router so all routes are prefixed with /bssapi
-app.use('/rhapi', router);
+// Configure router so all routes are prefixed with /energapi
+app.use('/energapi', router);
 
 // Configure seizoenRouter : /seizoenen
 router.use('/seizoenen', seizoenRouter);
+// Configure voorschotRouter : /voorschotten
+router.use('/voorschotten', voorschotRouter);
 
 // Configure exception logger to console
 app.use(errorHelpers.logErrorsToConsole);
